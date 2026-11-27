@@ -1,0 +1,28 @@
+{
+  "name": "BeatCMO",
+  "owner": {
+    "name": "BeatAPI",
+    "url": "https://beatapi.io"
+  },
+  "plugins": [
+    {
+      "name": "beatcmo",
+      "source": "./",
+      "description": "BeatCMO: Evidence-first, multimodal AI CMO for SaaS, AI products, developer tools, and global websites — /start-here control plane + 29 specialist CMO skills (30 total) across 9 goals. Powered by one BeatAPI key. MIT licensed.",
+      "version": "1.0.0",
+      "keywords": [
+        "beatcmo",
+        "beatapi",
+        "ai-cmo",
+        "saas-growth",
+        "growth-diagnosis",
+        "plg",
+        "seo",
+        "ai-search",
+        "creative",
+        "agent-skills"
+      ]
+    }
+  ],
+  "description": "BeatCMO: Evidence-first, multimodal AI CMO for digital products, SaaS, AI apps, and global websites — /start-here control plane + 29 specialist CMO skills (30 total) across 9 goals. Powered by one BeatAPI key. MIT licensed."
+}

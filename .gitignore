@@ -1,0 +1,25 @@
+__pycache__/
+*.pyc
+.DS_Store
+
+# Secrets & environment files
+.env
+.env.*
+!.env.example
+
+# Runtime workspace & generated deliverables
+brands/
+brand/
+campaigns/
+output/
+creative-output/
+ad-library/
+raw/
+
+# Build, packaging & test artifacts
+dist/
+*.zip
+_system/scripts/outputs/
+tests/results/
+internal/
+node_modules/

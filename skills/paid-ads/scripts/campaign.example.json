@@ -1,0 +1,51 @@
+{
+  "_comment": "Sample config for an AI SaaS trial/demo campaign (Northpeak AI, a fictional B2B SaaS product). Copy it, customize it, and keep real configs out of git: they carry account IDs. Budgets are in MINOR currency units (cents): 5000 = $50.00/day.",
+
+  "ad_account_id": "act_123",
+  "page_id": "1234567890",
+
+  "campaign": {
+    "name": "Northpeak AI | US Free Trial | Search & Social",
+    "objective": "OUTCOME_LEADS",
+    "special_ad_categories": []
+  },
+
+  "adset": {
+    "name": "US SaaS Ops & RevOps | Broad Advantage+",
+    "daily_budget": 5000,
+    "bid_strategy": "LOWEST_COST_WITHOUT_CAP",
+    "optimization_goal": "OFFSITE_CONVERSIONS",
+    "pixel_id": "1234567890",
+    "custom_event_type": "START_TRIAL",
+    "targeting": {
+      "geo_locations": {
+        "countries": ["US"]
+      },
+      "age_min": 22,
+      "age_max": 60,
+      "genders": [1, 2],
+      "targeting_automation": { "advantage_audience": 1 }
+    }
+  },
+
+  "creative": {
+    "image_dir": "./creative-out",
+    "link": "https://northpeak.example/demo",
+    "utm": {
+      "utm_source": "meta",
+      "utm_medium": "paid_social",
+      "utm_campaign": "us-free-trial-q4"
+    },
+    "message": "Still copying status updates across Slack, Linear, and spreadsheets? Connect your stack in 4 minutes and let Northpeak AI automate recurring ops handoffs — start free with no credit card.",
+    "headline": "Automate Cross-Team Ops in 4 Minutes",
+    "description": "14-day free trial · SOC 2 Type II",
+    "call_to_action": "SIGN_UP"
+  },
+
+  "copy_guards": [
+    {
+      "name": "guaranteed ROI or income claim guard",
+      "pattern": "\\bguaranteed\\s+\\d+%\\b|\\bearn\\s+\\$\\s?\\d+\\b|\\bper hour\\b|/hr\\b"
+    }
+  ]
+}

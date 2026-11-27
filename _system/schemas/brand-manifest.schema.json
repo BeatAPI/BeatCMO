@@ -1,0 +1,166 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/BeatAPI/BeatCMO/blob/main/skills/start-here/references/schemas/brand-manifest.schema.json",
+  "title": "Brand Manifest (brand.yaml)",
+  "description": "Validates the parsed contents of ./brand/brand.yaml (or ./brands/<slug>/brand.yaml): brand identity, website refresh timestamp, file inventory with last-updated timestamps and owning skills, and active campaigns. Created by /start-here or /growth-diagnosis; every skill that writes a profile file updates its files entry in the same operation.",
+  "type": "object",
+  "required": [
+    "brand",
+    "files"
+  ],
+  "properties": {
+    "brand": {
+      "type": "object",
+      "required": [
+        "name"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Human-readable product or company name."
+        },
+        "slug": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]*$",
+          "description": "Kebab-case slug; matches the ./brands/<slug>/ directory name in agency mode."
+        },
+        "url": {
+          "type": "string",
+          "description": "Primary website URL."
+        },
+        "created": {
+          "type": "string",
+          "format": "date",
+          "description": "ISO 8601 date the brand profile was first created."
+        },
+        "updated": {
+          "type": "string",
+          "format": "date",
+          "description": "ISO 8601 date of the most recent write to any profile file."
+        },
+        "source_refreshed_at": {
+          "type": "string",
+          "format": "date",
+          "description": "ISO 8601 date when live website pricing, positioning, and product facts were last re-verified."
+        },
+        "source_fingerprint": {
+          "type": "string",
+          "description": "Optional hash of live homepage + pricing text used by brand_context.py --refresh."
+        },
+        "category": {
+          "type": "string",
+          "description": "What the product is in plain words: 'ai-saas', 'b2b-workflow-saas', 'developer-tool', 'dtc-ecommerce', 'newsletter'."
+        },
+        "central_entity": {
+          "type": "string",
+          "description": "Unambiguous one-sentence Central Entity definition (what the product is and whom it serves)."
+        },
+        "product_model": {
+          "type": "string",
+          "description": "Go-to-market motion, e.g. 'self-serve-plg', 'freemium-credits', 'sales-assisted-saas', 'ecommerce'."
+        },
+        "primary_market": {
+          "type": "string",
+          "description": "Primary geographic/language market, e.g. 'US & Global English', 'Global EN + JA'."
+        },
+        "pricing_summary": {
+          "type": "string",
+          "description": "Verified public pricing and free-tier/trial summary."
+        },
+        "depth": {
+          "type": "string",
+          "enum": [
+            "lite",
+            "deep"
+          ],
+          "description": "lite = the ~3 minute first run (site + public signals); deep = the four-agent foundation."
+        },
+        "services": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Core product modules or capabilities in the company's own words."
+        },
+        "rating": {
+          "type": "string",
+          "description": "Public review rating and count with source and date, e.g. '4.8 (184 G2 reviews, seen 2026-11-26)'."
+        }
+      },
+      "additionalProperties": false
+    },
+    "files": {
+      "type": "object",
+      "description": "Inventory of brand-memory files, keyed by filename (including the 5 shared strategy docs and specialist profile files).",
+      "examples": [
+        {
+          "product-information.md": {
+            "updated": "2026-11-26",
+            "owner": "growth-diagnosis"
+          }
+        }
+      ],
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "updated"
+        ],
+        "properties": {
+          "updated": {
+            "type": "string",
+            "format": "date",
+            "description": "ISO 8601 date this file was last written."
+          },
+          "owner": {
+            "type": "string",
+            "description": "The skill that owns (creates/maintains) this file, e.g. 'growth-diagnosis' or 'brand-voice'."
+          },
+          "notes": {
+            "type": "string",
+            "description": "Optional free-text note."
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "campaigns": {
+      "type": "array",
+      "description": "Campaigns this brand is running or has run.",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "status"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Kebab-case campaign name, matching its ./campaigns/<name>/ directory."
+          },
+          "path": {
+            "type": "string",
+            "description": "Path to the campaign directory, e.g. './campaigns/q4-launch/'."
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "planning",
+              "active",
+              "complete"
+            ],
+            "description": "Current campaign status."
+          },
+          "started": {
+            "type": "string",
+            "format": "date",
+            "description": "ISO 8601 start date."
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}
