@@ -1,8 +1,10 @@
 # BeatCMO
 
+![BeatCMO — 证据驱动的多模态 AI CMO](assets/beatcmo-social-preview.png)
+
 **面向 SaaS、AI 产品、开发者工具与全球出海网站的「证据驱动 + 多模态执行」AI CMO —— `/start-here` 总控台统领 29 个专业 CMO Skill（共 30 个 Skill 包）、9 大确定性增长目标，1 个 BeatAPI Key 跑通全栈增长闭环。**
 
-[English](README.md) · [简体中文](README.zh-CN.md)
+[English](README.md) · [简体中文](README.zh-CN.md) · [第三方声明](THIRD_PARTY_NOTICES.md)
 
 市面多数营销 Skill 只给 Agent 套用通用文案模板、任由模型臆造搜索量与竞对价格。**BeatCMO** 为 Agent 同时装上 **真实眼睛**（联网搜索、JS 渲染全文抓取、12 个实时 SEO 接口、20+ 全球与中文社媒平台）、**5 份共享战略底座 + 官网自动漂移检测（`brand_context.py --refresh`）**、**硬证据门禁**（`raw/` 留痕、`evidence.json` 溯源、三道自动化校验脚本）、**多模态手脚**（生图、视频、电商成片、配乐、广告合规预审、`model:jev-1.14` 模拟买家面板打分）以及 **人工确认的发布/花费/代码分支安全门禁** —— 全部只需 **1 个 `BEATAPI_API_KEY`**，且零 Key 亦可基线运行。
 
@@ -38,6 +40,12 @@ claude mcp add --transport http beatapi https://beatapi.io/mcp \
 - `/growth-diagnosis <官网 URL> --lang zh`（默认英文 `--lang en`）→ 输出证据可追溯、覆盖 AI 搜索就绪度与买家提问误读检查、通过三道脚本门禁与三角色审稿的独立 HTML 增长诊断报告，并支持同步 `./brand/` 与生成本地修复分支补丁
 - `/start-here <官网 URL>` → 3 分钟建档 + 初始化 5 份共享战略文档 + 按 9 大目标路由 `SEE → BET → SHIP → LEARN` 闭环
 
+### 真实产出示例（`/growth-diagnosis`）
+
+直接拿我们自己的官网 `beatapi.io` 实盘跑出的高管版 HTML 增长诊断报告（全部数据来自 `raw/` 抓取留痕与 `evidence.json`，通过三道自动化门禁，实际扫出的站内索引与重定向问题已直接提 PR 修复上线）：
+
+![BeatCMO 真实增长诊断 HTML 报告预览](assets/beatcmo-diagnosis-preview.png)
+
 ---
 
 ## BeatCMO 闭环架构（1 个总控台 + 29 个专业 CMO Skill）
@@ -66,7 +74,7 @@ claude mcp add --transport http beatapi https://beatapi.io/mcp \
 
 ## 开源协议与致谢
 
-MIT License（详见 [LICENSE](LICENSE)）。由 [BeatAPI](https://beatapi.io?utm_source=github&utm_medium=skill&utm_campaign=beatcmo) 构建，吸收并重构自以下 MIT 开源项目：
+MIT License（详见 [LICENSE](LICENSE) 与 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)）。由 [BeatAPI](https://beatapi.io?utm_source=github&utm_medium=skill&utm_campaign=beatcmo) 构建，吸收并重构自以下 MIT 开源项目：
 - [boringmarketer/boring-marketing-skills](https://github.com/boringmarketer/boring-marketing-skills)
 - [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills)
 - [Jakeschincariol/founder-skill](https://github.com/Jakeschincariol/founder-skill)

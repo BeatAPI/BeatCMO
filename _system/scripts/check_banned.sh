@@ -24,6 +24,7 @@ EXCL=(
   --exclude=PROVENANCE.md
   --exclude=check_banned.sh
   --exclude=LICENSE
+  --exclude=THIRD_PARTY_NOTICES.md
   --exclude=CHANGELOG.md
 )
 FAIL=0

@@ -84,6 +84,7 @@ echo ""
 # ---------------------------------------------------------------------------
 REQUIRED_PATHS=(
   "LICENSE"
+  "THIRD_PARTY_NOTICES.md"
   "README.md"
   "README.zh-CN.md"
   "SYSTEM-GUIDE.md"
@@ -152,7 +153,9 @@ DIST_PATHS=(
   "agents"
   "_system"
   "automations"
+  "assets"
   "LICENSE"
+  "THIRD_PARTY_NOTICES.md"
   "README.md"
   "README.zh-CN.md"
   "SYSTEM-GUIDE.md"
@@ -172,7 +175,9 @@ else
     "$REPO_ROOT/agents" \
     "$REPO_ROOT/_system" \
     "$REPO_ROOT/automations" \
+    "$REPO_ROOT/assets" \
     "$REPO_ROOT/LICENSE" \
+    "$REPO_ROOT/THIRD_PARTY_NOTICES.md" \
     "$REPO_ROOT/README.md" \
     "$REPO_ROOT/README.zh-CN.md" \
     "$REPO_ROOT/SYSTEM-GUIDE.md" \

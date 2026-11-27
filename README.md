@@ -1,8 +1,10 @@
 # BeatCMO
 
+![BeatCMO — Evidence-First, Multimodal AI CMO for Coding Agents](assets/beatcmo-social-preview.png)
+
 **Your Evidence-First, Multimodal AI CMO for SaaS, AI Products, Developer Tools & Global Websites — 29 specialist CMO skills orchestrated by `/start-here` (`30` skill packages total), powered by one BeatAPI key.**
 
-[English](README.md) · [简体中文](README.zh-CN.md)
+[English](README.md) · [简体中文](README.zh-CN.md) · [Third-Party Notices](THIRD_PARTY_NOTICES.md)
 
 Most marketing skill repos hand your agent generic copywriting prompts and let it invent search volumes, competitor prices, and conversion claims. **BeatCMO** gives your agent **live eyes** (web search, JS-rendered page reading, 12 live SEO endpoints, 20+ social platforms), **a 5-doc shared strategy base with live website drift detection**, **hard evidence gates** (`raw/` logs, `evidence.json`, automated verification scripts), **creative hands** (image, video, ecommerce video, BGM, moderation, and `model:jev-1.14` buyer-panel scoring), and **human-gated publish/spend/PR safety** — all through **one `BEATAPI_API_KEY`** (with full zero-key baseline support).
 
@@ -39,6 +41,12 @@ Or put `BEATAPI_API_KEY=sk-...` in your project `.env` (or `./brands/<client>/.e
 Start with either:
 - `/growth-diagnosis <url>` → evidence-backed executive HTML growth report (`--lang en` default or `--lang zh`)
 - `/start-here <url>` → 3-minute onboarding + 5-doc shared strategy base + 9-goal deterministic routing
+
+### Real Output Example (`/growth-diagnosis`)
+
+Run against our own site (`beatapi.io`) — every claim is backed by `raw/` crawl logs and `evidence.json`, passed all 3 automated quality gates (`check_client_html.py`, `check_keywords.py`, `check_evidence.py`), and caught real on-site indexing leaks we fixed directly in production:
+
+![BeatCMO Real Growth Diagnosis HTML Report Preview](assets/beatcmo-diagnosis-preview.png)
 
 ---
 
@@ -190,7 +198,7 @@ bash skills/creative/scripts/verify_models.sh   # keyless live check against Bea
 
 ## License & Attribution
 
-MIT License. See [LICENSE](LICENSE).
+MIT License. See [LICENSE](LICENSE) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 Built by [BeatAPI](https://beatapi.io?utm_source=github&utm_medium=skill&utm_campaign=beatcmo). Incorporates MIT-licensed foundations and concepts adapted from:
 - [boringmarketer/boring-marketing-skills](https://github.com/boringmarketer/boring-marketing-skills) (MIT)
