@@ -1,0 +1,23 @@
+name: New Skill or Feature Proposal
+description: Propose a new CMO skill, report language, industry playbook, or capability improvement.
+labels: ["enhancement"]
+body:
+  - type: input
+    id: title_idea
+    attributes:
+      label: Proposed Skill / Feature Name
+      placeholder: "e.g., --lang ja HTML report template, or Shopify DTC audit mode"
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What real growth/marketing workflow does this solve?
+      description: Describe the target user, concrete inputs, evidence sources, and expected output artifact.
+    validations:
+      required: true
+  - type: textarea
+    id: zero_key
+    attributes:
+      label: Zero-Key Baseline vs BeatAPI-Enhanced Behavior
+      description: How should it work cleanly with zero API keys, and what live data unlocks with BEATAPI_API_KEY?

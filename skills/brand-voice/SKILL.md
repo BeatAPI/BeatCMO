@@ -5,7 +5,7 @@ when_to_use: what's my voice, analyze my brand voice, make this sound like me, v
 argument-hint: "[URL to auto-scrape | pasted content to extract | 'drift check' + recent content]"
 metadata:
   beatapi:
-    version: 1.0.0
+    version: 1.0.1
     layer: foundation
     reads: [positioning, audience, brand-voice]
     writes: [voice-profile, brand-voice]
@@ -30,6 +30,7 @@ When the content in front of you argues for a better path, take it and say why.
 
 Only if `./brand/`, `./brands/` or `MARKETING.md` exists (nothing to load otherwise), run:
 `python3 ${CLAUDE_SKILL_DIR}/../start-here/scripts/brand_context.py --for brand-voice`
+(`${CLAUDE_SKILL_DIR}` is this skill's folder; outside Claude Code, use the folder this `SKILL.md` lives in.)
 (If the script or python3 is unavailable, read the files named in `reads:` directly. If
 none exist, proceed standalone: ask only for what the task strictly requires.)
 

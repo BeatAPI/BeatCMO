@@ -5,7 +5,7 @@ when_to_use: content decay, traffic decay, keyword cannibalization, internal lin
 argument-hint: "[domain URL, optional GSC CSV export path]"
 metadata:
   beatapi:
-    version: 1.0.0
+    version: 1.0.1
     layer: growth
     reads: [product-information, brand-manifest, keyword-plan, content-strategy, positioning#chosen-angle, learnings]
     writes: [assets]
@@ -27,6 +27,7 @@ Publishing 20 net-new blog posts while your top 5 historical traffic drivers sli
 
 Only if `./brand/`, `./brands/` or `MARKETING.md` exists (nothing to load otherwise), run:
 `python3 ${CLAUDE_SKILL_DIR}/../start-here/scripts/brand_context.py --for content-decay-and-links`
+(`${CLAUDE_SKILL_DIR}` is this skill's folder; outside Claude Code, use the folder this `SKILL.md` lives in.)
 (If unavailable, read `reads:` directly. Ask only for the domain and any GSC query+page export if available.)
 
 ---

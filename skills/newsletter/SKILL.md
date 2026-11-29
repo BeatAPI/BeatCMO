@@ -5,7 +5,7 @@ when_to_use: write my newsletter, newsletter edition about X, weekly roundup, ne
 argument-hint: "[topic, or 'strategy: <question>'; optionally an archetype name]"
 metadata:
   beatapi:
-    version: 1.0.0
+    version: 1.0.1
     layer: execution
     reads: [voice-profile, audience#segments, audience#desires-buying-triggers, learnings]
     writes: []
@@ -32,6 +32,7 @@ not the ceiling. When the situation argues for a better path, take it and say wh
 
 Only if `./brand/`, `./brands/` or `MARKETING.md` exists (nothing to load otherwise), run:
 `python3 ${CLAUDE_SKILL_DIR}/../start-here/scripts/brand_context.py --for newsletter`
+(`${CLAUDE_SKILL_DIR}` is this skill's folder; outside Claude Code, use the folder this `SKILL.md` lives in.)
 (If the script or python3 is unavailable, read the files named in `reads:` directly,
 section-anchored where specified. If none exist, proceed standalone: ask only for what the
 task strictly requires.)

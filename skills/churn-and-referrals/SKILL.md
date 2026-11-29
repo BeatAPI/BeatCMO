@@ -5,7 +5,7 @@ when_to_use: churn prevention, reduce churn, cancel flow, cancellation survey, d
 argument-hint: "[product URL, monthly churn breakdown, or cancel/referral goal]"
 metadata:
   beatapi:
-    version: 1.0.0
+    version: 1.0.1
     layer: execution
     reads: [product-information, brand-manifest, positioning#chosen-angle, voice-profile#voice-summary, audience, voc, learnings]
     writes: [assets]
@@ -27,6 +27,7 @@ Every percentage point of monthly logo or revenue churn silently taxes every ups
 
 Only if `./brand/`, `./brands/` or `MARKETING.md` exists (nothing to load otherwise), run:
 `python3 ${CLAUDE_SKILL_DIR}/../start-here/scripts/brand_context.py --for churn-and-referrals`
+(`${CLAUDE_SKILL_DIR}` is this skill's folder; outside Claude Code, use the folder this `SKILL.md` lives in.)
 (If unavailable, read `reads:` directly. Ask only for the pricing model/ACV, approximate split between voluntary vs failed-payment churn if known, and current cancel/referral setup.)
 
 ## Modes

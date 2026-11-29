@@ -5,7 +5,7 @@ when_to_use: international seo, multilingual seo, i18n seo, hreflang setup, href
 argument-hint: "[domain and target languages/countries, e.g. 'https://northpeak.example ja, de, pt-BR, es-419']"
 metadata:
   beatapi:
-    version: 1.0.0
+    version: 1.0.1
     layer: strategy
     reads: [product-information, brand-manifest, positioning, keyword-plan, competitors, learnings]
     writes: [assets]
@@ -27,6 +27,7 @@ Auto-translating an entire English SaaS site into 12 languages on day one is one
 
 Only if `./brand/`, `./brands/` or `MARKETING.md` exists (nothing to load otherwise), run:
 `python3 ${CLAUDE_SKILL_DIR}/../start-here/scripts/brand_context.py --for i18n-seo`
+(`${CLAUDE_SKILL_DIR}` is this skill's folder; outside Claude Code, use the folder this `SKILL.md` lives in.)
 (If unavailable, read `reads:` directly. Ask only for the live domain, framework/CMS if known, and candidate target markets or languages.)
 
 ## Modes

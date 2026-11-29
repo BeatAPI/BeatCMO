@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -83,11 +84,26 @@ def parse_env_file(path: Path | str) -> Dict[str, str]:
     return entries
 
 
+_SAFE_BRAND_SLUG_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,80}$")
+
+
+def validate_brand_slug(slug: str) -> str:
+    """Validate a client/brand slug to prevent path traversal or cross-client escapes."""
+    cleaned = str(slug or "").strip()
+    if not cleaned or ".." in cleaned or "/" in cleaned or "\\" in cleaned or not _SAFE_BRAND_SLUG_RE.fullmatch(cleaned):
+        raise ValueError(f"Invalid brand slug {slug!r}: must match [A-Za-z0-9][A-Za-z0-9._-]*")
+    return cleaned
+
+
 def resolve_brand_dir(root: Path | str = ".", slug: Optional[str] = None) -> Path:
     """Resolve a brand directory: explicit slug, `./brands/active` pointer, then `./brand/`."""
     root_path = Path(root)
+    brands_root = (root_path / "brands").resolve()
     if slug:
-        return root_path / "brands" / str(slug)
+        safe = validate_brand_slug(slug)
+        cand = (root_path / "brands" / safe).resolve()
+        cand.relative_to(brands_root)
+        return root_path / "brands" / safe
 
     active_pointer = root_path / "brands" / "active"
     try:
@@ -95,7 +111,10 @@ def resolve_brand_dir(root: Path | str = ".", slug: Optional[str] = None) -> Pat
     except OSError:
         active_slug = ""
     if active_slug:
-        return root_path / "brands" / active_slug
+        safe = validate_brand_slug(active_slug)
+        cand = (root_path / "brands" / safe).resolve()
+        cand.relative_to(brands_root)
+        return root_path / "brands" / safe
     return root_path / "brand"
 
 
@@ -185,24 +204,44 @@ def resolve_beatapi_key(
 def is_mcp_connected(
     root: Path | str = ".",
     merged_env: Optional[Mapping[str, str]] = None,
+    include_user_configs: bool = False,
 ) -> bool:
-    """Detect explicit BeatAPI MCP configuration in env or workspace MCP config files."""
+    """Detect explicit BeatAPI MCP configuration in env or MCP config files (read-only domain check)."""
     env_map = os.environ if merged_env is None else merged_env
     flag = str(env_map.get("BEATAPI_MCP_CONNECTED", "")).strip().lower()
     if flag in ("1", "true", "yes", "on"):
         return True
 
     root_path = Path(root).expanduser().resolve()
-    for rel in (".mcp.json", ".claude/mcp.json", ".cursor/mcp.json"):
-        cfg_path = root_path / rel
+    candidates: List[Path] = [
+        root_path / ".mcp.json",
+        root_path / ".claude" / "mcp.json",
+        root_path / ".cursor" / "mcp.json",
+        root_path / ".gemini" / "settings.json",
+    ]
+    if include_user_configs:
+        home = Path.home()
+        candidates.extend([
+            home / ".claude.json",
+            home / ".codex" / "config.toml",
+            home / ".gemini" / "settings.json",
+        ])
+
+    for cfg_path in candidates:
         if not cfg_path.is_file():
             continue
         try:
-            raw = cfg_path.read_text(encoding="utf-8")
-            parsed = json.loads(raw)
-        except (OSError, ValueError):
+            raw = cfg_path.read_text(encoding="utf-8", errors="ignore")
+        except OSError:
             continue
-        serialized = json.dumps(parsed).lower()
-        if "beatapi.io/mcp" in serialized:
+        if cfg_path.suffix.lower() == ".json":
+            try:
+                parsed = json.loads(raw)
+                haystack = json.dumps(parsed).lower()
+            except ValueError:
+                continue
+        else:
+            haystack = raw.lower()
+        if "beatapi.io/mcp" in haystack:
             return True
     return False

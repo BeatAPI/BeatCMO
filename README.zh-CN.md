@@ -20,6 +20,8 @@
 npx skills add BeatAPI/BeatCMO
 ```
 
+> **仅安装单个 Skill？** 建议一并安装 `start-here`（包含共享品牌记忆、路由与 `.env` 解析脚本），例如：`npx skills add BeatAPI/BeatCMO --skill start-here --skill growth-diagnosis`。
+
 Claude Code 插件安装：
 
 ```text
@@ -30,11 +32,12 @@ Claude Code 插件安装：
 可选挂载 BeatAPI MCP（让所有 Skill 原生直连 BeatAPI）：
 
 ```bash
+# Claude Code
 claude mcp add --transport http beatapi https://beatapi.io/mcp \
   --header "Authorization: Bearer $BEATAPI_API_KEY"
 ```
 
-或在项目根目录 `.env`（多客户隔离可放在 `./brands/<slug>/.env`）写入 `BEATAPI_API_KEY=sk-...`。
+（Cursor、Codex、Gemini CLI 的 MCP 配置片段见 [英文 README](README.md#install) 折叠块，或直接复制 [`.env.example`](.env.example) 为 `.env` 填入 `BEATAPI_API_KEY=sk-...`；多客户隔离可放在 `./brands/<slug>/.env`。）
 
 两个推荐主入口：
 - `/growth-diagnosis <官网 URL> --lang zh`（默认英文 `--lang en`）→ 输出证据可追溯、覆盖 AI 搜索就绪度与买家提问误读检查、通过三道脚本门禁与三角色审稿的独立 HTML 增长诊断报告，并支持同步 `./brand/` 与生成本地修复分支补丁
@@ -74,7 +77,7 @@ claude mcp add --transport http beatapi https://beatapi.io/mcp \
 
 ## 开源协议与致谢
 
-MIT License（详见 [LICENSE](LICENSE) 与 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)）。由 [BeatAPI](https://beatapi.io?utm_source=github&utm_medium=skill&utm_campaign=beatcmo) 构建，吸收并重构自以下 MIT 开源项目：
+MIT License（详见 [LICENSE](LICENSE)、[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) 与 [贡献指南](CONTRIBUTING.md)）。由 [BeatAPI](https://beatapi.io?utm_source=github&utm_medium=skill&utm_campaign=beatcmo) 构建，吸收并重构自以下 MIT 开源项目：
 - [boringmarketer/boring-marketing-skills](https://github.com/boringmarketer/boring-marketing-skills)
 - [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills)
 - [Jakeschincariol/founder-skill](https://github.com/Jakeschincariol/founder-skill)

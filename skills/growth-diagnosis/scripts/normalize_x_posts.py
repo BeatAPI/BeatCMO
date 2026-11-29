@@ -13,7 +13,7 @@ from __future__ import annotations
 import argparse
 import json
 import re
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 
 COST = re.compile(r'\$\s?\d|\bcost|cheap|\d+x (the )?(cost|price)|price', re.I)
 TIME = re.compile(r'\b\d+\s?(m|min|s|sec|h|hr)s?\b|\d+m \d+s|faster|slower|minutes|hours', re.I)
@@ -122,12 +122,21 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('files', nargs='+')
     ap.add_argument('--out', required=True)
+    ap.add_argument('--metrics-format', action='store_true',
+                    help='Emit a social_metrics.py-compatible {window_start, window_end, posts} object')
+    ap.add_argument('--account', default=None, help='Override account handle for --metrics-format')
+    ap.add_argument('--window-start', default=None, help='ISO-8601 window start for --metrics-format')
+    ap.add_argument('--window-end', default=None, help='ISO-8601 window end (exclusive) for --metrics-format')
+    ap.add_argument('--observed-at', default=None, help='ISO-8601 observation timestamp for --metrics-format')
     a = ap.parse_args()
     rows, seen = [], set()
+    detected_handle = None
     for f in a.files:
         with open(f, encoding='utf-8') as fh:
             doc = json.load(fh)
         self_handle, items = extract_timeline_and_handle(doc)
+        if self_handle and not detected_handle:
+            detected_handle = self_handle
         for p in items:
             i = str(p.get('tweet_id') or p.get('id') or '')
             if not i or i in seen:
@@ -137,6 +146,7 @@ def main():
             q = p.get('quoted') or {}
             rows.append({
                 'id': i,
+                'account': a.account or self_handle or detected_handle or 'unknown',
                 'url': f'https://x.com/i/status/{i}',
                 'created_at': parse_created_at(p.get('created_at')),
                 'kind': kind(p, self_handle),
@@ -154,8 +164,41 @@ def main():
                 'source_file': f,
             })
     rows.sort(key=lambda r: r['created_at'], reverse=True)
-    with open(a.out, 'w', encoding='utf-8') as fh:
-        json.dump(rows, fh, ensure_ascii=False, indent=1)
+    if a.metrics_format:
+        now_iso = datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+        obs = a.observed_at or now_iso
+        valid_ts = sorted(r['created_at'] for r in rows if r.get('created_at'))
+        win_start = a.window_start or (valid_ts[0] if valid_ts else now_iso)
+        win_end = a.window_end or obs
+        if win_end <= win_start:
+            dt = datetime.fromisoformat(win_start.replace('Z', '+00:00'))
+            win_end = (dt + timedelta(seconds=1)).strftime('%Y-%m-%dT%H:%M:%SZ')
+        metrics_posts = [
+            {
+                'id': r['id'],
+                'platform': 'x',
+                'account': r['account'],
+                'format': 'post',
+                'kind': r['kind'] if r['kind'] in ('original', 'reply', 'repost', 'quote') else 'unknown',
+                'published_at': r['created_at'],
+                'observed_at': obs,
+                'views': r['views'],
+                'likes': r['likes'],
+                'comments': r['replies'],
+                'shares': r['reposts'],
+            }
+            for r in rows if r.get('created_at')
+        ]
+        payload = {
+            'window_start': win_start,
+            'window_end': win_end,
+            'posts': metrics_posts,
+        }
+        with open(a.out, 'w', encoding='utf-8') as fh:
+            json.dump(payload, fh, ensure_ascii=False, indent=2)
+    else:
+        with open(a.out, 'w', encoding='utf-8') as fh:
+            json.dump(rows, fh, ensure_ascii=False, indent=1)
     print(f'{len(rows)} posts -> {a.out}')
 
 

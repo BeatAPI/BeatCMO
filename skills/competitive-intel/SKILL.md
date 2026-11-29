@@ -5,7 +5,7 @@ when_to_use: competitor analysis, tear down my competitors, who am I up against,
 argument-hint: "[competitor names/URLs or a category] | watch | ads <category>"
 metadata:
   beatapi:
-    version: 1.0.0
+    version: 1.0.1
     layer: foundation
     reads: [positioning#market-assessment, competitors, competitor-analysis, brand-manifest]
     writes: [competitors, competitor-analysis, assets, brand-manifest]

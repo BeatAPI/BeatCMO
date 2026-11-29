@@ -5,7 +5,7 @@ when_to_use: launch stress test, stress test my idea, test my offer, buyer panel
 argument-hint: "[offer, landing page URL, or positioning draft to stress-test]"
 metadata:
   beatapi:
-    version: 1.0.0
+    version: 1.0.1
     layer: strategy
     reads: [product-information, brand-manifest, positioning, audience, voc, competitors, learnings]
     writes: [assets]
@@ -28,6 +28,7 @@ Founders and marketers read their own landing pages knowing the backstory. Stran
 
 Only if `./brand/`, `./brands/` or `MARKETING.md` exists (nothing to load otherwise), run:
 `python3 ${CLAUDE_SKILL_DIR}/../start-here/scripts/brand_context.py --for launch-stress-test`
+(`${CLAUDE_SKILL_DIR}` is this skill's folder; outside Claude Code, use the folder this `SKILL.md` lives in.)
 (If unavailable, read `reads:` directly. If the user supplies a live URL, fetch the rendered page first via BeatAPI `data:web.read` (`$0.002`/page) or `WebFetch` so you test the actual live copy—never an idealized summary.)
 
 ---

@@ -13,6 +13,7 @@ import argparse
 import html
 import json
 import re
+import sys
 
 ASSETS = Path(__file__).resolve().parent.parent / "assets"
 URL = re.compile(r"^https?://")

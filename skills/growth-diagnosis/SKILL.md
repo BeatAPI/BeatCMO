@@ -5,7 +5,7 @@ when_to_use: growth diagnosis, diagnose this company, diagnose this site, compan
 argument-hint: "[company URL or domain] [--lang en|zh]"
 metadata:
   beatapi:
-    version: 1.0.0
+    version: 1.0.1
     layer: foundation
     reads: [brand-manifest, product-information, marketing-strategy, positioning, competitors, competitor-analysis, keyword-plan]
     writes: [brand-manifest, product-information, marketing-strategy, competitor-analysis, content-strategy, positioning, competitors, keyword-plan, assets]
@@ -38,6 +38,7 @@ mentions API tools, vendors, per-call costs, internal workflows, or review round
 
 Only if `./brand/`, `./brands/` or `MARKETING.md` exists (nothing to load otherwise), run:
 `python3 ${CLAUDE_SKILL_DIR}/../start-here/scripts/brand_context.py --for growth-diagnosis`
+(`${CLAUDE_SKILL_DIR}` is this skill's folder; outside Claude Code, use the folder this `SKILL.md` lives in.)
 (If the script or python3 is unavailable, read the files named in `reads:` directly. If
 diagnosing an external prospect, never overwrite the active brand's `./brand/` folder;
 save under `./campaigns/diagnosis-<company-id>/`.)

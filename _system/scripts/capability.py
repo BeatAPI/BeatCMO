@@ -106,6 +106,21 @@ CLAUDE_CODE_ENV_HINTS = (
     "CLAUDE_CODE_ENTRYPOINT",
     "CLAUDE_SKILL_DIR",
 )
+CODEX_ENV_HINTS = (
+    "CODEX_CI",
+    "CODEX_SANDBOX",
+    "CODEX_THREAD_ID",
+    "CODEX_CLI",
+)
+CURSOR_ENV_HINTS = (
+    "CURSOR_TRACE_ID",
+    "CURSOR_AGENT",
+    "CURSOR_CLI",
+)
+GEMINI_CLI_ENV_HINTS = (
+    "GEMINI_CLI",
+    "GEMINI_CLI_SYSTEM_SETTINGS_PATH",
+)
 
 parse_env_file = beatapi_env.parse_env_file
 resolve_brand_dir = beatapi_env.resolve_brand_dir
@@ -158,13 +173,20 @@ def build_manifest(env=None, root=".", brand=None, brand_dir=None, env_file=".en
         root_path, env_brand, base_env, env_file=env_file
     )
 
-    environment = (
-        "claude-code"
-        if any(_has_value(merged_env, hint) for hint in CLAUDE_CODE_ENV_HINTS)
-        else "unknown"
-    )
+    if any(_has_value(merged_env, hint) for hint in CLAUDE_CODE_ENV_HINTS):
+        environment = "claude-code"
+    elif any(_has_value(merged_env, hint) for hint in CODEX_ENV_HINTS):
+        environment = "codex"
+    elif any(_has_value(merged_env, hint) for hint in CURSOR_ENV_HINTS):
+        environment = "cursor"
+    elif any(_has_value(merged_env, hint) for hint in GEMINI_CLI_ENV_HINTS):
+        environment = "gemini-cli"
+    else:
+        environment = "unknown"
     has_key = _has_value(merged_env, "BEATAPI_API_KEY")
-    has_mcp = beatapi_env.is_mcp_connected(root_path, merged_env)
+    has_mcp = beatapi_env.is_mcp_connected(
+        root_path, merged_env, include_user_configs=(env is None)
+    )
     beatapi = has_key or has_mcp
     if has_key and has_mcp:
         beatapi_mode = "api_key+mcp"
@@ -176,12 +198,12 @@ def build_manifest(env=None, root=".", brand=None, brand_dir=None, env_file=".en
         beatapi_mode = "none"
 
     beatapi_provider = "beatapi" if has_key else "beatapi-mcp"
-    in_claude_code = environment == "claude-code"
+    in_agent_host = environment in ("claude-code", "codex", "cursor", "gemini-cli")
 
     capabilities = OrderedDict()
     if beatapi:
-        scrape_providers = [beatapi_provider] + (["webfetch"] if in_claude_code else [])
-        search_providers = [beatapi_provider] + (["websearch"] if in_claude_code else [])
+        scrape_providers = [beatapi_provider] + (["webfetch"] if in_agent_host else [])
+        search_providers = [beatapi_provider] + (["websearch"] if in_agent_host else [])
         capabilities["web-scrape"] = {
             "available": True,
             "via": beatapi_provider,
@@ -196,7 +218,7 @@ def build_manifest(env=None, root=".", brand=None, brand_dir=None, env_file=".en
         capabilities["social-data"] = _single_provider(True, beatapi_provider)
         capabilities["creative"] = _single_provider(True, beatapi_provider)
     else:
-        if in_claude_code:
+        if in_agent_host:
             capabilities["web-scrape"] = _single_provider(True, "webfetch")
             capabilities["web-search"] = _single_provider(True, "websearch")
         else:

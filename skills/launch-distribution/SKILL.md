@@ -5,7 +5,7 @@ when_to_use: launch distribution, product hunt launch, hacker news launch, direc
 argument-hint: "[product URL, launch tier/date, and primary conversion goal]"
 metadata:
   beatapi:
-    version: 1.0.0
+    version: 1.0.1
     layer: distribution
     reads: [product-information, brand-manifest, positioning#chosen-angle, voice-profile#voice-summary, audience, voc, creative-kit, learnings]
     writes: [assets]
@@ -27,6 +27,7 @@ Most SaaS and AI launches flop for one of two reasons: treating launch as a sing
 
 Only if `./brand/`, `./brands/` or `MARKETING.md` exists (nothing to load otherwise), run:
 `python3 ${CLAUDE_SKILL_DIR}/../start-here/scripts/brand_context.py --for launch-distribution`
+(`${CLAUDE_SKILL_DIR}` is this skill's folder; outside Claude Code, use the folder this `SKILL.md` lives in.)
 (If unavailable, read `reads:` directly. Ask only for the product URL, launch tier—**Tier 1 Flagship**, **Tier 2 Major Feature/v2**, or **Tier 3 Changelog Drop**—target window, and whether an interactive demo/free tier is live without a sales call.)
 
 If `/launch-stress-test` hasn't run on the launch hero and offer yet, flag any obvious positioning or gating blocker upfront (e.g., **never launch a `"Book a Demo"` wall on Show HN or Reddit**—ship an ungated sandbox, open repo, or free calculator first).

@@ -5,7 +5,7 @@ when_to_use: start here, get started, where do I start, what should I do next, s
 argument-hint: "[product URL | deep | diagnose <url> | refresh | stack | 'new client <url>' | --brand <slug> | any growth request]"
 metadata:
   beatapi:
-    version: 1.0.0
+    version: 1.0.1
     layer: foundation
     reads: [brand-manifest, product-information, marketing-strategy, learnings, assets]
     writes: [stack, brand-manifest, preferences, product-information, marketing-strategy, competitor-analysis, brand-voice, content-strategy, voice-profile, positioning, audience, voc, competitors]
@@ -30,6 +30,7 @@ Only if `./brand/`, `./brands/` or `MARKETING.md` exists (nothing to load otherw
 python3 ${CLAUDE_SKILL_DIR}/scripts/brand_context.py --for start-here
 python3 ${CLAUDE_SKILL_DIR}/scripts/brand_context.py --refresh --json
 ```
+(`${CLAUDE_SKILL_DIR}` is this skill's folder; outside Claude Code, use the folder this `SKILL.md` lives in.)
 If `--refresh` reports `STALE` (`>30` days old), `MISSING`, or `DRIFTED` (live homepage/pricing changed against `source_fingerprint`), re-read the live homepage and `/pricing` via BeatAPI `data:web.read` (`WebFetch` fallback), refresh the affected shared strategy docs, and bump `source_refreshed_at` + `source_fingerprint` in `brand.yaml` so downstream skills never write copy from outdated pricing or features.
 
 The scripts in `scripts/` (`brand_context.py`, `capability.py`, `route.py`, `beatapi_env.py`) are the shared runtime called by every sibling skill as `${CLAUDE_SKILL_DIR}/../start-here/scripts/...`.

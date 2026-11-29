@@ -5,7 +5,7 @@ when_to_use: write my ads, paid ads, launch a campaign, Meta ads, Google ads, Li
 argument-hint: "[campaign name or product] | policy <copy> | results <export> | meta-preflight | meta-launch <config>"
 metadata:
   beatapi:
-    version: 1.0.0
+    version: 1.0.1
     layer: distribution
     reads: [product-information, positioning#chosen-angle, voice-profile#voice-summary, audience, creative-kit, learnings]
     writes: [assets]

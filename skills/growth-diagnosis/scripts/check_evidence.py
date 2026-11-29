@@ -135,7 +135,7 @@ def extract_report_metrics(render_data: dict) -> list[tuple[str, str]]:
     biz = render_data.get("business") or {}
     narrative_sections = {
         k: v for k, v in render_data.items()
-        if k in ("verdict", "verdict_action", "summary", "seo", "social", "peers", "peer_takeaway")
+        if k in ("verdict", "summary", "seo", "social", "peers", "peer_takeaway")
     }
     if isinstance(biz, dict):
         narrative_sections["business"] = {
@@ -143,16 +143,23 @@ def extract_report_metrics(render_data: dict) -> list[tuple[str, str]]:
             if k in ("headline", "lead")
         }
     for where, text in _iter_prose_strings(narrative_sections):
-        # Catch high-magnitude percentages (>=100% — works for both EN and CJK without ASCII word boundary)
-        # as well as >=3-digit dollar sums and >=4-digit/comma-separated counts.
-        for m in re.finditer(r"(?:\$\s?\d{3,}[\d,.]*|(?<!\d)\d{3,}[\d,.]*%|(?<!\d)\d{1,3}(?:,\d{3})+(?!\d)|(?<!\d)\d{5,}(?!\d))", text):
+        # Catch percentages (including <100% and decimals such as 47% or 12.5%),
+        # multi-currency amounts ($/€/£/¥/₹ >= 2 digits or with decimals), and >=4-digit/comma counts.
+        for m in re.finditer(
+            r"(?:[\$€£¥₹]\s?\d[\d,.]*|(?<!\d)\d+(?:\.\d+)?%|(?<!\d)\d{1,3}(?:,\d{3})+(?!\d)|(?<!\d)\d{5,}(?!\d))",
+            text,
+        ):
             tok = m.group(0).strip()
-            digits = re.sub(r"[^\d]", "", tok)
-            if not digits:
+            num_tok = re.sub(r"[^\d.]", "", tok).strip(".")
+            digits_only = re.sub(r"[^\d]", "", tok)
+            if not num_tok:
                 continue
-            if len(digits) == 4 and 2015 <= int(digits) <= 2035 and not tok.endswith("%") and not tok.startswith("$"):
+            # Ignore standalone 4-digit years (2015-2035) and single-digit/trivial currency markers like "$0"
+            if len(digits_only) == 4 and "." not in num_tok and 2015 <= int(digits_only) <= 2035 and not tok.endswith("%") and tok[0] not in "$€£¥₹":
                 continue
-            claims.append((f"{where} ({tok})", digits))
+            if tok[0] in "$€£¥₹" and len(digits_only) < 2 and "." not in num_tok:
+                continue
+            claims.append((f"{where} ({tok})", num_tok))
     return claims
 
 
@@ -189,7 +196,10 @@ def main():
 
         for n in nums:
             registered_norm_tokens.add(norm(n))
-            for d_match in re.findall(r"\d+", str(n).replace(",", "")):
+            cleaned_n = str(n).replace(",", "")
+            for d_match in re.findall(r"\d+(?:\.\d+)?", cleaned_n):
+                registered_digits.add(d_match)
+            for d_match in re.findall(r"\d+", cleaned_n):
                 registered_digits.add(d_match)
 
         loaded = []

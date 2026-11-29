@@ -5,7 +5,7 @@ when_to_use: generate an image, product shot, product video, hero video, social 
 argument-hint: "[what to make, or blank to be routed]"
 metadata:
   beatapi:
-    version: 1.0.0
+    version: 1.0.1
     layer: execution
     reads: [creative-kit, positioning#chosen-angle, voice-profile#voice-summary]
     writes: [creative-kit]
@@ -29,6 +29,7 @@ not the ceiling. When the situation argues for a better path, take it and say wh
 
 Only if `./brand/`, `./brands/` or `MARKETING.md` exists (nothing to load otherwise), run:
 `python3 ${CLAUDE_SKILL_DIR}/../start-here/scripts/brand_context.py --for creative`
+(`${CLAUDE_SKILL_DIR}` is this skill's folder; outside Claude Code, use the folder this `SKILL.md` lives in.)
 (If the script or python3 is unavailable, read the files named in `reads:` directly,
 section-anchored where specified. If none exist, proceed standalone. Ask only for
 what the task strictly requires.)

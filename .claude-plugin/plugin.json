@@ -1,7 +1,7 @@
 {
   "name": "beatcmo",
-  "version": "1.0.0",
-  "description": "BeatCMO: Evidence-first, multimodal AI CMO for SaaS, AI products, developer tools, and global websites — /start-here control plane + 29 specialist CMO skills (30 total) across 9 goals (SEE, BET, SHIP, LEARN). Powered by one BeatAPI key. MIT licensed.",
+  "version": "1.0.1",
+  "description": "BeatCMO: Evidence-first, multimodal AI CMO for SaaS, AI products, developer tools, and global websites \u2014 /start-here control plane + 29 specialist CMO skills (30 total) across 9 goals (SEE, BET, SHIP, LEARN). Powered by one BeatAPI key. MIT licensed.",
   "author": {
     "name": "BeatAPI",
     "url": "https://beatapi.io"

@@ -9,7 +9,18 @@ set -u
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REGISTRY="$SCRIPT_DIR/../references/MODEL_REGISTRY.md"
-STACK_FILE="${STACK_FILE:-./brand/creative-stack.md}"
+if [ -z "${STACK_FILE:-}" ]; then
+  if [ -f "./brands/active" ]; then
+    ACTIVE_SLUG="$(tr -d '[:space:]' < ./brands/active)"
+    if [[ "$ACTIVE_SLUG" =~ ^[A-Za-z0-9][A-Za-z0-9._-]{0,80}$ ]] && [[ "$ACTIVE_SLUG" != *".."* ]]; then
+      STACK_FILE="./brands/${ACTIVE_SLUG}/creative-stack.md"
+    else
+      STACK_FILE="./brand/creative-stack.md"
+    fi
+  else
+    STACK_FILE="./brand/creative-stack.md"
+  fi
+fi
 API="https://api.beatapi.io/v1/capabilities/inspect"
 
 if [ ! -f "$REGISTRY" ]; then

@@ -1,0 +1,41 @@
+name: Bug Report
+description: Report a script error, routing mismatch, evidence-gate false positive/negative, or host compatibility issue.
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: host
+    attributes:
+      label: Agent Host
+      options:
+        - Claude Code
+        - Codex
+        - Cursor
+        - Gemini CLI
+        - Other Agent Skills host
+    validations:
+      required: true
+  - type: dropdown
+    id: install_method
+    attributes:
+      label: Install Method
+      options:
+        - npx skills add BeatAPI/BeatCMO (full)
+        - npx skills add BeatAPI/BeatCMO --skill <subset>
+        - Claude Code plugin marketplace
+        - Git clone / Release ZIP
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Include the skill/command you ran, exact error output (redact any API keys), and what you expected.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to Reproduce
+      placeholder: |
+        1. Run `...`
+        2. Observe `...`

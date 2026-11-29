@@ -50,7 +50,20 @@ UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML,
 def _resolve_api_key(root: str = ".") -> str:
     if beatapi_env is not None:
         return beatapi_env.resolve_beatapi_key(root=root)
-    return os.environ.get("BEATAPI_API_KEY", "").strip()
+    val = os.environ.get("BEATAPI_API_KEY", "").strip()
+    if val:
+        return val
+    env_path = Path(root) / ".env"
+    if env_path.is_file():
+        for raw_line in env_path.read_text(encoding="utf-8", errors="ignore").splitlines():
+            line = raw_line.strip()
+            if line.startswith("export "):
+                line = line[7:].lstrip()
+            if line.startswith("BEATAPI_API_KEY="):
+                parsed = line.split("=", 1)[1].strip().strip("'\"")
+                if parsed:
+                    return parsed
+    return ""
 
 
 # ---------------------------------------------------------------------------
@@ -438,16 +451,27 @@ def beatapi_web_read(url, key, timeout=180, urlopen=_default_urlopen):
     return extract_web_read_page(payload, requested_url=url)
 
 
-def download(url, dest, timeout=60):
+MAX_MEDIA_BYTES = 50 * 1024 * 1024  # 50 MB hard cap per downloaded creative asset
+
+
+def download(url, dest, timeout=60, max_bytes=MAX_MEDIA_BYTES):
     if not url:
         return False
     if os.path.exists(dest) and os.path.getsize(dest) > 1000:
         return True
     req = urllib.request.Request(url, headers={"User-Agent": UA})
     try:
+        written = 0
         with urllib.request.urlopen(req, timeout=timeout) as resp, open(dest, "wb") as fh:
-            fh.write(resp.read())
-        return os.path.getsize(dest) > 0
+            while True:
+                chunk = resp.read(65536)
+                if not chunk:
+                    break
+                written += len(chunk)
+                if written > max_bytes:
+                    raise OSError(f"Media download exceeded {max_bytes} byte cap")
+                fh.write(chunk)
+        return written > 0
     except (urllib.error.URLError, TimeoutError, OSError):
         if os.path.exists(dest):
             os.remove(dest)

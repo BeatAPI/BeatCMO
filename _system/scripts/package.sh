@@ -149,6 +149,7 @@ RSYNC_EXCLUDES=(
 info "Staging distribution tree..."
 DIST_PATHS=(
   ".claude-plugin"
+  ".env.example"
   "skills"
   "agents"
   "_system"
@@ -156,6 +157,7 @@ DIST_PATHS=(
   "assets"
   "LICENSE"
   "THIRD_PARTY_NOTICES.md"
+  "CONTRIBUTING.md"
   "README.md"
   "README.zh-CN.md"
   "SYSTEM-GUIDE.md"
@@ -169,21 +171,8 @@ if command -v git >/dev/null 2>&1 && git -C "$REPO_ROOT" rev-parse --is-inside-w
     git ls-files -z -- "${DIST_PATHS[@]}" | rsync -a --from0 --files-from=- "${RSYNC_EXCLUDES[@]}" ./ "$STAGE_DIR/"
   )
 else
-  rsync -a "${RSYNC_EXCLUDES[@]}" \
-    "$REPO_ROOT/.claude-plugin" \
-    "$REPO_ROOT/skills" \
-    "$REPO_ROOT/agents" \
-    "$REPO_ROOT/_system" \
-    "$REPO_ROOT/automations" \
-    "$REPO_ROOT/assets" \
-    "$REPO_ROOT/LICENSE" \
-    "$REPO_ROOT/THIRD_PARTY_NOTICES.md" \
-    "$REPO_ROOT/README.md" \
-    "$REPO_ROOT/README.zh-CN.md" \
-    "$REPO_ROOT/SYSTEM-GUIDE.md" \
-    "$REPO_ROOT/TOOLS.md" \
-    "$REPO_ROOT/CHANGELOG.md" \
-    "$STAGE_DIR/"
+  fail "Refusing to build release archive outside a Git checkout (prevents accidental inclusion of untracked local files)."
+  exit 1
 fi
 
 # Belt-and-braces: internal docs and dev/runtime artifacts must not ship

@@ -5,7 +5,7 @@ when_to_use: write welcome emails, welcome email, first email after signup, writ
 argument-hint: "[sequence type + what it sells, e.g. 'welcome sequence for my ROI calculator → $99/mo SaaS' or '14-day reverse-trial sequence'; or 'preflight <domain>']"
 metadata:
   beatapi:
-    version: 1.0.0
+    version: 1.0.1
     layer: execution
     reads: [voice-profile, positioning#chosen-angle, audience#segments, voc, learnings]
     writes: [assets]

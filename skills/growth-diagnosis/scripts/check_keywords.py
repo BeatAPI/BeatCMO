@@ -71,19 +71,24 @@ def _find_volume_col_index(headers):
         h_low = str(h).lower()
         if any(tok in h_low for tok in ("volume", "搜索量", "月搜")):
             return idx
-    return 1 if len(headers or []) >= 2 else None
+    return None
 
 
 def _parse_ints(cell_str):
     text = str(cell_str)
     vals = []
-    # Match shorthand magnitudes like 1.6K / 12k / 2.4M first
+    # Match shorthand magnitudes like 1.6K / 12k / 2.4M / 1.2万 / 3亿 first
     for m in re.finditer(r"(?<![A-Za-z0-9.])(\d+(?:\.\d+)?)\s*([kKmM])\b", text):
         num = float(m.group(1))
         mult = 1000 if m.group(2).lower() == "k" else 1000000
         vals.append(int(round(num * mult)))
-    # Strip already-parsed shorthand tokens so "1.6K" doesn't double-parse as plain ints
+    for m in re.finditer(r"(?<![0-9.])(\d+(?:\.\d+)?)\s*([万亿])", text):
+        num = float(m.group(1))
+        mult = 10000 if m.group(2) == "万" else 100000000
+        vals.append(int(round(num * mult)))
+    # Strip already-parsed shorthand tokens so "1.6K" / "1.2万" don't double-parse as plain ints
     cleaned = re.sub(r"(?<![A-Za-z0-9.])\d+(?:\.\d+)?\s*[kKmM]\b", " ", text)
+    cleaned = re.sub(r"(?<![0-9.])\d+(?:\.\d+)?\s*[万亿]", " ", cleaned)
     for n in re.findall(r"(?<!\.)\b\d[\d,]*\b(?!\.)", cleaned):
         vals.append(int(n.replace(",", "")))
     return vals
@@ -150,7 +155,9 @@ def main():
         first_low = row_strs[0].lower()
         row_low = " ".join(row_strs).lower()
 
-        vol_cell = row_strs[vol_col] if (vol_col is not None and vol_col < len(row_strs)) else " ".join(row_strs[1:3])
+        if vol_col is None or vol_col >= len(row_strs):
+            continue
+        vol_cell = row_strs[vol_col]
         vol_nums = _parse_ints(vol_cell)
         if not vol_nums:
             continue

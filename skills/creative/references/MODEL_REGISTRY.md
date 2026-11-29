@@ -94,7 +94,7 @@ Modes ask for a role. This table resolves the role to a live BeatAPI capability 
 | Role | BeatAPI Reference | Status | BeatAPI Price (8s) | Use when |
 |---|---|---|---|---|
 | **video-draft** | `model:seedance-2-mini` (or `model:minimax-h3-normal`) | ready | $0.136 (480p) · $0.288 (720p) / $0.14 (480p) · $0.16 (768p) · $0.20 (1080p) | Rapid motion exploration (3–5 camera/energy variants before committing production budget). |
-| **video-ugc** | `model:seedance-2.5-flash` (or `model:seedance-2-fast`) | ready | $0.5042 (480p) · $1.0844 (720p) / $0.4094 (480p) · $0.8263 (720p) | Ad-native UGC clips, handheld motion, b-roll, foley, native audio (`generate_audio: true`). |
+| **video-ugc** | `model:seedance-2.5-flash` (or `model:seedance-2-fast`) | ready | $0.4777 (480p) · $1.0273 (720p) / $0.4094 (480p) · $0.8263 (720p) | Ad-native UGC clips, handheld motion, b-roll, foley, native audio (`generate_audio: true`). |
 | **video-production** | `model:seedance-2.5` (or `model:kling-v4` / `model:kling-v3`) | ready | Seedance 2.5: $0.7745 (480p) · $1.5633 (720p) · $3.8692 (1080p); Kling v4: $1.20 (720p) · $1.84 (1080p); Kling v3: $0.88 (720p) · $1.04 (1080p) | Polished brand spots, multi-shot narratives, native audio, product reveal shots. |
 | **video-reference** | `model:seedance-2.5` (or `model:minimax-h3` / `model:kling-v4`) | ready | MiniMax H3: $0.16 (480p) · $0.24 (768p) · $0.376 (1080p) | Strict character/product/audio consistency using `reference_images`, `reference_videos`, `reference_audios`, or `task_type: "edit"|"extend"`. |
 | **video-locked-camera** | `model:veo-3.1` (or `model:wan-3.0`) | ready | Veo 3.1 Lite: $0.15 (720p) · $0.25 (1080p) · $0.75 (4K); Fast: $0.30 (720p) · $0.40 (1080p); Wan 3.0: $0.284 (480p) · $0.568 (720p) | Clean studio product shots with native audio, 4K output (`veo-3.1`), or controlled motion. |
@@ -140,7 +140,7 @@ Every model runs through the same BeatAPI envelope:
 - **Seedream 5.5 (`seedream-5.5`):**
   `model`, `prompt`, `aspect_ratio`, `resolution` (`1K`|`1.5K`|`2K`), `images`.
 - **Seedance 2.5 / 2.5 Flash / 2 / 2 Mini (`seedance-2.5`, etc.):**
-  `model`, `prompt`, `aspect_ratio` (`adaptive`|`16:9`|`9:16`|`1:1`|`4:3`|`3:4`|`21:9`), `duration`, `resolution` (`480p`|`720p`|`1080p`), `generate_audio` (bool), `images` (start/end frame URLs), `reference_images`, `reference_videos`, `reference_audios`, `seed`, `task_type` (`auto`|`reference`|`edit`|`extend`, on 2.5).
+  `model`, `prompt`, `aspect_ratio` (`adaptive`|`16:9`|`9:16`|`1:1`|`4:3`|`3:4`|`21:9`), `duration`, `resolution` (`480p`|`720p`|`1080p` on `seedance-2.5`; `480p`|`720p` on `seedance-2.5-flash`, `seedance-2-fast`, and `seedance-2-mini`), `generate_audio` (bool), `images` (start/end frame URLs), `reference_images`, `reference_videos`, `reference_audios`, `seed`, `task_type` (`auto`|`reference`|`edit`|`extend`, on 2.5).
 - **Kling v4 / v3 (`kling-v4`, `kling-v3`):**
   `model`, `prompt`, `aspect_ratio` (`16:9`|`9:16`|`1:1`|`21:9`), `duration`, `resolution` (`720p`|`1080p` on v4; `std`|`pro` on v3), `images`, `reference_images`, `reference_videos`, `reference_audios`, `elements`, `keep_original_sound` (v4) / `sound`, `multi_shots`, `multi_prompt` (v3).
 - **Veo 3.1 (`veo-3.1`):**

@@ -5,7 +5,7 @@ when_to_use: onboarding CRO, user activation, signup to aha moment, trial activa
 argument-hint: "[product URL, signup/upgrade flow description, or PostHog/GA4 funnel drop-off]"
 metadata:
   beatapi:
-    version: 1.0.0
+    version: 1.0.1
     layer: execution
     reads: [product-information, positioning#chosen-angle, voice-profile#voice-summary, audience, voc, competitors, learnings]
     writes: [assets]
@@ -27,6 +27,7 @@ Acquisition and pricing mean nothing if new signups hit a 7-field intake wall, l
 
 Only if `./brand/`, `./brands/` or `MARKETING.md` exists (nothing to load otherwise), run:
 `python3 ${CLAUDE_SKILL_DIR}/../start-here/scripts/brand_context.py --for plg-activation-and-paywall`
+(`${CLAUDE_SKILL_DIR}` is this skill's folder; outside Claude Code, use the folder this `SKILL.md` lives in.)
 (If unavailable, read `reads:` directly. Ask only for the product URL/category, free-tier or trial model, and where users currently stall if known.)
 
 When `POSTHOG_API_KEY` + `POSTHOG_PROJECT_ID` are present in `.env`, run a read-only HogQL funnel query first to measure real step-by-step drop-off before proposing UI changes. When `BEATAPI_API_KEY` is set, read the live `/signup`, `/pricing`, and docs quickstart pages via `data:web.read` (`$0.002`/page) to verify whether the first-run screen actually delivers what the marketing hero promised.

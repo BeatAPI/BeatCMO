@@ -5,7 +5,7 @@ when_to_use: comparison pages, competitor comparison page, X vs Y page, alternat
 argument-hint: "[competitor name or URL, 'alternatives <leader>', or 'hub' for top 5 rivals]"
 metadata:
   beatapi:
-    version: 1.0.0
+    version: 1.0.1
     layer: execution
     reads: [product-information, brand-manifest, positioning#chosen-angle, voice-profile#voice-summary, competitors, competitor-analysis, voc, keyword-plan, learnings]
     writes: [assets]
@@ -27,6 +27,7 @@ Visitors searching `"<Competitor> alternative"`, `"<Competitor> pricing"`, or `"
 
 Only if `./brand/`, `./brands/` or `MARKETING.md` exists (nothing to load otherwise), run:
 `python3 ${CLAUDE_SKILL_DIR}/../start-here/scripts/brand_context.py --for comparison-pages`
+(`${CLAUDE_SKILL_DIR}` is this skill's folder; outside Claude Code, use the folder this `SKILL.md` lives in.)
 (If unavailable, read `reads:` directly. Ask only for our product URL and the target rival name/URL if absent from `competitors.md`.)
 
 ## Modes

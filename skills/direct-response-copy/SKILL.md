@@ -5,7 +5,7 @@ when_to_use: write copy for, write a landing page, make this convert, help me se
 argument-hint: "[format + offer, e.g. 'landing page for my invoicing SaaS' or 'pricing page copy for our AI workflow tool']"
 metadata:
   beatapi:
-    version: 1.0.0
+    version: 1.0.1
     layer: execution
     reads: [voice-profile, positioning#chosen-angle, audience#pain-language, voc, learnings]
     writes: [assets]

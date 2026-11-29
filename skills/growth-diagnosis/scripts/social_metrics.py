@@ -12,9 +12,50 @@ import argparse
 import json
 import math
 from collections import Counter, defaultdict
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from statistics import median
+
+
+def _coerce_input(data):
+    """Accept either native {window_start, window_end, posts} or a bare list from normalize_x_posts.py."""
+    if isinstance(data, list):
+        now_dt = datetime.now(timezone.utc)
+        now_iso = now_dt.strftime('%Y-%m-%dT%H:%M:%SZ')
+        adapted = []
+        ts_list = []
+        for row in data:
+            if not isinstance(row, dict):
+                continue
+            pub = row.get('published_at') or row.get('created_at')
+            if not pub:
+                continue
+            pub_dt = stamp(pub)
+            obs = row.get('observed_at') or max(now_dt, pub_dt).strftime('%Y-%m-%dT%H:%M:%SZ')
+            ts_list.append(pub_dt)
+            raw_kind = str(row.get('kind') or 'unknown').lower()
+            norm_kind = raw_kind if raw_kind in ('original', 'reply', 'repost', 'quote') else 'unknown'
+            adapted.append({
+                'id': str(row.get('id') or ''),
+                'platform': row.get('platform') or 'x',
+                'account': row.get('account') or 'unknown',
+                'format': row.get('format') or 'post',
+                'kind': norm_kind,
+                'published_at': pub,
+                'observed_at': obs,
+                'views': row.get('views'),
+                'likes': row.get('likes'),
+                'comments': row.get('comments') if 'comments' in row else row.get('replies'),
+                'shares': row.get('shares') if 'shares' in row else row.get('reposts'),
+            })
+        if ts_list:
+            start_iso = min(ts_list).strftime('%Y-%m-%dT%H:%M:%SZ')
+            end_iso = (max(ts_list) + timedelta(seconds=1)).strftime('%Y-%m-%dT%H:%M:%SZ')
+        else:
+            start_iso = now_iso
+            end_iso = (now_dt + timedelta(seconds=1)).strftime('%Y-%m-%dT%H:%M:%SZ')
+        return {'window_start': start_iso, 'window_end': end_iso, 'posts': adapted, 'note': 'adapted from normalized post list'}
+    return data
 
 
 def stamp(value):
@@ -44,6 +85,7 @@ def percentile(values, q):
 
 
 def analyze(data):
+    data = _coerce_input(data)
     start, end = stamp(data['window_start']), stamp(data['window_end'])
     if end <= start:
         raise ValueError('window_end must be after start')

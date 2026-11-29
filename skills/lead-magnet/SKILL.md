@@ -5,7 +5,7 @@ when_to_use: lead magnet ideas for X, grow my email list, what freebie should I 
 argument-hint: "[offer, product URL, or tool/magnet concept to validate or build]"
 metadata:
   beatapi:
-    version: 1.0.0
+    version: 1.0.1
     layer: strategy
     reads: [product-information, voice-profile#tone-spectrum, positioning#chosen-angle, audience#pain-language, voc, keyword-plan, competitors]
     writes: [assets]
@@ -27,6 +27,7 @@ The highest-converting acquisition asset solves an immediate upstream problem yo
 
 Only if `./brand/`, `./brands/` or `MARKETING.md` exists (nothing to load otherwise), run:
 `python3 ${CLAUDE_SKILL_DIR}/../start-here/scripts/brand_context.py --for lead-magnet`
+(`${CLAUDE_SKILL_DIR}` is this skill's folder; outside Claude Code, use the folder this `SKILL.md` lives in.)
 (If unavailable, read the files in `reads:` directly. If none exist, ask only for the product URL/offer, target buyer, and whether the goal is organic tool traffic, email capture, or self-serve signups.)
 
 If `voc.md` exists, mine it first: the highest-intensity problem-aware pain is usually the magnet/tool concept, and its verbatim phrasing is the H1 hook. If `./brand/assets.md` already lists a magnet or free tool, ask whether to iterate it, target a new segment, or validate a fresh concept.
@@ -108,7 +109,7 @@ Load **`references/interactive-build.md`** and follow its engineering contract:
 - **Automated URL-to-Email Report:** load `references/report-zap.md`, write the HTML-locked prompt + BeatAPI `/v1/web/read` workflow to `./campaigns/{name}/prompt.md`, and test on one live URL.
 - **AI Packs & Editorial Guides:** load `references/ai-era-magnets.md`; execute every prompt/workflow once before saving and strip any generic filler that lacks first-party data or practitioner opinion.
 
-###Worked SaaS Example (Illustrative — Sample Company `Northpeak AI`)
+### Worked SaaS Example (Illustrative — Sample Company `Northpeak AI`)
 - **Context:** `Northpeak AI` (`https://northpeak.example`) sells per-run workflow automation. Competitor research shows 3 rivals gating generic "Automation Maturity PDFs", while `workflow automation cost calculator` + `zapier task calculator` carry commercial search intent with dated incumbents.
 - **★ Shipped Asset:** `Automation Step-Multiplier Calculator` (`/tools/automation-cost-calculator`) — user enters monthly webhook volume, steps per workflow, and retry rate; tool renders an **ungated** side-by-side monthly bill comparison (per-step vs per-completed-run) and bridges high-step users directly to `"Import your JSON workflow free — 1,000 completed runs included"` (plus optional email capture to send a shareable CFO breakdown PDF).
 

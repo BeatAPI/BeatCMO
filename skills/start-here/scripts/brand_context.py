@@ -32,6 +32,11 @@ import re
 import sys
 from pathlib import Path
 
+_SCRIPT_DIR = Path(__file__).resolve().parent
+if str(_SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(_SCRIPT_DIR))
+import beatapi_env  # noqa: E402
+
 # Brand-file tokens -> filenames (everything else is <token>.md)
 TOKEN_FILES = {
     "brand-manifest": "brand.yaml",
@@ -91,15 +96,8 @@ def parse_args(argv):
 
 
 def resolve_brand_dir(root: Path, brand_slug):
-    """Resolution order: --brand arg > brands/active pointer > ./brand/."""
-    if brand_slug:
-        return root / "brands" / brand_slug
-    pointer = root / "brands" / "active"
-    if pointer.is_file():
-        slug = pointer.read_text(encoding="utf-8").strip()
-        if slug:
-            return root / "brands" / slug
-    return root / "brand"
+    """Resolution order: --brand arg > brands/active pointer > ./brand/ (validated via beatapi_env)."""
+    return beatapi_env.resolve_brand_dir(root=root, slug=brand_slug)
 
 
 def locate_skill_file(args) -> Path:

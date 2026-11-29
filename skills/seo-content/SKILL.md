@@ -5,7 +5,7 @@ when_to_use: write SEO content for X, create article for keyword, write blog pos
 argument-hint: "[target keyword, or path to an existing article to refresh]"
 metadata:
   beatapi:
-    version: 1.0.0
+    version: 1.0.1
     layer: execution
     reads: [voice-profile, keyword-plan, content-strategy, audience#dominant-emotion-sophistication, learnings]
     writes: []
@@ -31,6 +31,7 @@ Success is measured three ways, together: position for the target query, citatio
 
 Only if `./brand/`, `./brands/` or `MARKETING.md` exists (nothing to load otherwise), run:
 `python3 ${CLAUDE_SKILL_DIR}/../start-here/scripts/brand_context.py --for seo-content`
+(`${CLAUDE_SKILL_DIR}` is this skill's folder; outside Claude Code, use the folder this `SKILL.md` lives in.)
 (If the script or python3 is unavailable, read the files named in `reads:` directly, section-anchored where specified. If none exist, proceed standalone. Ask only for what the task strictly requires.)
 
 If `./brand/learnings.md` has entries about content (formats, angles, lengths that performed), apply them. A prior that changed the piece gets one line in the Sources and assumptions note, only if it did.

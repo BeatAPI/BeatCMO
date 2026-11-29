@@ -88,7 +88,20 @@ except ImportError:  # pragma: no cover
 def _resolve_beatapi_key(root="."):
     if _beatapi_env is not None:
         return _beatapi_env.resolve_beatapi_key(root=root)
-    return os.environ.get("BEATAPI_API_KEY", "").strip()
+    val = os.environ.get("BEATAPI_API_KEY", "").strip()
+    if val:
+        return val
+    for candidate in (Path(root) / ".env",):
+        if candidate.is_file():
+            for raw_line in candidate.read_text(encoding="utf-8", errors="ignore").splitlines():
+                line = raw_line.strip()
+                if line.startswith("export "):
+                    line = line[7:].lstrip()
+                if line.startswith("BEATAPI_API_KEY="):
+                    parsed = line.split("=", 1)[1].strip().strip("'\"")
+                    if parsed:
+                        return parsed
+    return ""
 
 
 HREFLANG_TAG_RE = re.compile(r"^(?:x-default|[a-z]{2,3}(?:-[a-z]{4})?(?:-(?:[a-z]{2}|\d{3}))?)$", re.I)
@@ -346,9 +359,14 @@ def _decode_body(raw, headers):
             pass
     elif raw and "deflate" in encoding:
         try:
-            raw = zlib.decompress(raw)
+            d = zlib.decompressobj()
+            raw = d.decompress(raw, MAX_BODY_BYTES)
         except zlib.error:
-            pass
+            try:
+                d = zlib.decompressobj(-zlib.MAX_WBITS)
+                raw = d.decompress(raw, MAX_BODY_BYTES)
+            except zlib.error:
+                pass
     return raw
 
 
@@ -1327,8 +1345,9 @@ def parse_sitemap(raw, base_url):
         return out
     if raw[:2] == b"\x1f\x8b":
         try:
-            raw = gzip.decompress(raw)[:MAX_SITEMAP_BYTES]
-        except (OSError, EOFError):
+            d = zlib.decompressobj(16 + zlib.MAX_WBITS)
+            raw = d.decompress(raw, MAX_SITEMAP_BYTES)
+        except (zlib.error, OSError, EOFError):
             out["errors"].append("gzip body could not be decompressed")
             return out
     text = raw.decode("utf-8", "replace") if isinstance(raw, bytes) else raw
@@ -1958,7 +1977,7 @@ class Audit:
 
     def render_with_beatapi(self, limit, urlopen=None, root="."):
         if urlopen is None:
-            urlopen = beatapi_env.beatapi_urlopen if beatapi_env is not None else self._standalone_safe_beatapi_urlopen
+            urlopen = _beatapi_env.beatapi_urlopen if _beatapi_env is not None else self._standalone_safe_beatapi_urlopen
         key = _resolve_beatapi_key(root=root)
         if not key:
             self.not_checked.append({"what": "rendered re-read", "why": "--render beatapi needs BEATAPI_API_KEY in env or .env"})

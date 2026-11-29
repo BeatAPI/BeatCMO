@@ -5,7 +5,7 @@ when_to_use: find angles for X, how should I position X, what's the hook, why is
 argument-hint: "[product, feature, or offer to position, plus market or ICP; blank uses brand memory]"
 metadata:
   beatapi:
-    version: 1.0.0
+    version: 1.0.1
     layer: foundation
     reads: [product-information, audience, competitors, voc, voice-profile#voice-summary, learnings]
     writes: [positioning, marketing-strategy, assets]

@@ -44,7 +44,20 @@ FAILURE_STATUSES = {"failed", "error", "canceled", "cancelled", "expired", "time
 def resolve_key(root: str = ".") -> str:
     if beatapi_env is not None:
         return beatapi_env.resolve_beatapi_key(root=root)
-    return os.environ.get("BEATAPI_API_KEY", "").strip()
+    val = os.environ.get("BEATAPI_API_KEY", "").strip()
+    if val:
+        return val
+    env_path = pathlib.Path(root) / ".env"
+    if env_path.is_file():
+        for raw_line in env_path.read_text(encoding="utf-8", errors="ignore").splitlines():
+            line = raw_line.strip()
+            if line.startswith("export "):
+                line = line[7:].lstrip()
+            if line.startswith("BEATAPI_API_KEY="):
+                parsed = line.split("=", 1)[1].strip().strip("'\"")
+                if parsed:
+                    return parsed
+    return ""
 
 
 def find(obj, key):

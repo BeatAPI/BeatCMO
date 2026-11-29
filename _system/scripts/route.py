@@ -78,6 +78,10 @@ GOAL_SEQUENCES = {
                     "comparison-pages",
                     "Capture bottom-of-funnel switching queries with dated semantic HTML X vs Y pages",
                 ),
+                (
+                    "ai-search",
+                    "Audit and ship GEO, /llms.txt, JSON-LD, and AI-citation fixes alongside search pillars",
+                ),
             ],
             [
                 (
@@ -420,7 +424,7 @@ FOUNDATION_OWNER = {
 }
 OTHER_PRODUCER = {
     "product-information": "start-here",
-    "content-strategy": "keyword-research",
+    "content-strategy": "start-here",
     "keyword-plan": "keyword-research",
     "creative-kit": "creative",
     "social-canon": "social-content",
@@ -428,6 +432,7 @@ OTHER_PRODUCER = {
 IGNORED_INPUTS = {
     "brand-manifest",
     "product-information",
+    "preferences",
     "assets",
     "learnings",
     "stack",
@@ -926,13 +931,24 @@ def build_goal_plan(goal, brand_dir, manifest, skills_dir):
             "Foundation steps prepended: required brand files are missing (dependency logic is automatic)."
         )
 
+    installed = set(_known_skills(skills_dir))
+    sequence = _emit_sequence(stages, brand_dir, manifest, metadata_for, dates)
+    missing_skills = sorted({entry["skill"] for entry in sequence if installed and entry["skill"] not in installed})
+    if missing_skills:
+        notes.append(
+            "Some routed skills are not installed locally ("
+            + ", ".join(missing_skills)
+            + "); install the full suite (`npx skills add BeatAPI/BeatCMO`) or add them with `--skill`."
+        )
+
     return {
         "mode": "goal",
         "goal": goal,
         "workflow": workflow,
         "environment": manifest.get("environment", "unknown"),
         "brand_dir": str(brand_dir),
-        "sequence": _emit_sequence(stages, brand_dir, manifest, metadata_for, dates),
+        "sequence": sequence,
+        "missing_skills": missing_skills,
         "bet_tracking": dict(BET_CONTRACTS[goal]),
         "advisor": advisor_for(goal, manifest),
         "notes": notes,
@@ -956,16 +972,23 @@ _STOP = set(
 
 
 def _words(text):
-    """Lowercase content words with a crude plural strip, for phrase matching."""
+    """Lowercase content words with plural stripping plus CJK tokens/bigrams for phrase matching."""
     words = []
-    for word in re.findall(r"[a-z0-9]+", str(text).lower().replace("'", "")):
-        if word in _STOP:
-            continue
-        if len(word) > 4 and word.endswith("ies"):
-            word = word[:-3] + "y"
-        elif len(word) > 3 and word.endswith("s") and not word.endswith("ss"):
-            word = word[:-1]
-        words.append(word)
+    lowered = str(text).lower().replace("'", "")
+    for word in re.findall(r"[a-z0-9]+|[\u4e00-\u9fff]{2,}", lowered):
+        if word.isascii():
+            if word in _STOP:
+                continue
+            if len(word) > 4 and word.endswith("ies"):
+                word = word[:-3] + "y"
+            elif len(word) > 3 and word.endswith("s") and not word.endswith("ss"):
+                word = word[:-1]
+            words.append(word)
+        else:
+            words.append(word)
+            if len(word) > 2:
+                for i in range(len(word) - 1):
+                    words.append(word[i : i + 2])
     return words
 
 

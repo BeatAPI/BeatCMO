@@ -22,6 +22,8 @@ Any agent (Claude Code, Codex, Cursor, Gemini CLI, etc.):
 npx skills add BeatAPI/BeatCMO
 ```
 
+> **Installing a subset?** Include `start-here` (shared brand context, routing, and `.env` resolution) alongside any specialist skill, e.g. `npx skills add BeatAPI/BeatCMO --skill start-here --skill growth-diagnosis`.
+
 Claude Code plugin:
 
 ```text
@@ -32,11 +34,32 @@ Claude Code plugin:
 Optional — connect BeatAPI MCP so every skill calls BeatAPI natively:
 
 ```bash
+# Claude Code
 claude mcp add --transport http beatapi https://beatapi.io/mcp \
   --header "Authorization: Bearer $BEATAPI_API_KEY"
 ```
 
-Or put `BEATAPI_API_KEY=sk-...` in your project `.env` (or `./brands/<client>/.env` for multi-client isolation).
+<details>
+<summary>MCP setup for Cursor, Codex, and Gemini CLI</summary>
+
+- **Cursor** (`.cursor/mcp.json`):
+  ```json
+  { "mcpServers": { "beatapi": { "url": "https://beatapi.io/mcp", "headers": { "Authorization": "Bearer YOUR_BEATAPI_API_KEY" } } } }
+  ```
+- **Codex** (`~/.codex/config.toml`):
+  ```toml
+  [mcp_servers.beatapi]
+  url = "https://beatapi.io/mcp"
+  bearer_token_env_var = "BEATAPI_API_KEY"
+  ```
+- **Gemini CLI** (`.gemini/settings.json`):
+  ```json
+  { "mcpServers": { "beatapi": { "httpUrl": "https://beatapi.io/mcp", "headers": { "Authorization": "Bearer $BEATAPI_API_KEY" } } } }
+  ```
+
+</details>
+
+Or copy [`.env.example`](.env.example) to `.env` and set `BEATAPI_API_KEY=sk-...` (or `./brands/<client>/.env` for multi-client isolation).
 
 Start with either:
 - `/growth-diagnosis <url>` → evidence-backed executive HTML growth report (`--lang en` default or `--lang zh`)
@@ -196,9 +219,9 @@ bash skills/creative/scripts/verify_models.sh   # keyless live check against Bea
 
 ---
 
-## License & Attribution
+## License, Contributing & Attribution
 
-MIT License. See [LICENSE](LICENSE) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+MIT License. See [LICENSE](LICENSE), [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md), and [CONTRIBUTING.md](CONTRIBUTING.md).
 
 Built by [BeatAPI](https://beatapi.io?utm_source=github&utm_medium=skill&utm_campaign=beatcmo). Incorporates MIT-licensed foundations and concepts adapted from:
 - [boringmarketer/boring-marketing-skills](https://github.com/boringmarketer/boring-marketing-skills) (MIT)

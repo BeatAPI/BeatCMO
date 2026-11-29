@@ -90,7 +90,20 @@ class SchemaValidationError(ValueError):
 def resolve_api_key(root: str = ".") -> str:
     if beatapi_env is not None:
         return beatapi_env.resolve_beatapi_key(root=root)
-    return os.environ.get("BEATAPI_API_KEY", "").strip()
+    val = os.environ.get("BEATAPI_API_KEY", "").strip()
+    if val:
+        return val
+    env_path = Path(root) / ".env"
+    if env_path.is_file():
+        for raw_line in env_path.read_text(encoding="utf-8", errors="ignore").splitlines():
+            line = raw_line.strip()
+            if line.startswith("export "):
+                line = line[7:].lstrip()
+            if line.startswith("BEATAPI_API_KEY="):
+                parsed = line.split("=", 1)[1].strip().strip("'\"")
+                if parsed:
+                    return parsed
+    return ""
 
 
 def validate_questions(questions: Dict[str, Any]) -> None:
@@ -439,10 +452,18 @@ def run_panel(
     cta_vals: List[float] = []
     pay_vals: List[float] = []
     objection_counts: Dict[str, int] = {}
+    valid_personas = 0
+    missing_answers = []
 
     for persona, payload in zip(personas, payloads):
         raw_resp = call_jev_with_polling(payload, resolved_key, transport=transport, sleep_fn=sleep_fn)
         answers = _extract_answers(raw_resp, q_names)
+        non_empty = {k: v for k, v in answers.items() if v is not None}
+        if non_empty:
+            valid_personas += 1
+        missing_q = [q for q in q_names if answers.get(q) is None]
+        if missing_q:
+            missing_answers.append({"persona": str(persona.get("name") or persona.get("id")), "missing": missing_q})
         c_score = _numeric_score(answers.get("cta_click"))
         p_score = _numeric_score(answers.get("self_serve_pay"))
         if c_score is not None:
@@ -461,6 +482,12 @@ def run_panel(
             }
         )
 
+    if valid_personas == 0:
+        raise RuntimeError(
+            "JEV buyer panel returned 0 valid answers across all personas; "
+            "check raw API response shape or question schema before publishing results."
+        )
+
     dominant_obj = max(objection_counts.items(), key=lambda kv: kv[1])[0] if objection_counts else "n/a"
     result = {
         "disclaimer": SIMULATION_BANNER,
@@ -469,6 +496,10 @@ def run_panel(
         "api_url": BEATAPI_RUN_URL,
         "personas": persona_rows,
         "aggregates": {
+            "requested_personas": len(personas),
+            "valid_personas": valid_personas,
+            "partial": bool(missing_answers),
+            "missing_answers": missing_answers,
             "mean_cta_click": round(sum(cta_vals) / len(cta_vals), 3) if cta_vals else None,
             "mean_self_serve_pay": round(sum(pay_vals) / len(pay_vals), 3) if pay_vals else None,
             "objection_distribution": objection_counts,

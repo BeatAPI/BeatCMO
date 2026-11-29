@@ -5,7 +5,7 @@ when_to_use: research my audience, who is my audience, voice of customer, what d
 argument-hint: "[product URL or description; optionally 'refresh' to diff against existing research]"
 metadata:
   beatapi:
-    version: 1.0.0
+    version: 1.0.1
     layer: foundation
     reads: [positioning#market-assessment, brand-manifest]
     writes: [audience, voc]
@@ -29,6 +29,7 @@ of you argues for different sources or sequence, take them and say why.
 
 Only if `./brand/`, `./brands/` or `MARKETING.md` exists (nothing to load otherwise), run:
 `python3 ${CLAUDE_SKILL_DIR}/../start-here/scripts/brand_context.py --for audience-research`
+(`${CLAUDE_SKILL_DIR}` is this skill's folder; outside Claude Code, use the folder this `SKILL.md` lives in.)
 (If the script or python3 is unavailable, read the files named in `reads:` directly,
 section-anchored where specified. If none exist, proceed standalone. Ask only for what
 the task strictly requires.)

@@ -5,7 +5,7 @@ when_to_use: repurpose this, atomize this content, turn this into social posts, 
 argument-hint: "[source content, file path, or URL | 'replies' + pasted comments | 'calendar' + source]"
 metadata:
   beatapi:
-    version: 1.0.0
+    version: 1.0.1
     layer: distribution
     reads: [voice-profile#platform-adaptations, learnings, algo-cache]
     writes: []
@@ -27,6 +27,7 @@ Turn one finished piece into the few platform-native assets it actually deserves
 
 Only if `./brand/`, `./brands/` or `MARKETING.md` exists (nothing to load otherwise), run:
 `python3 ${CLAUDE_SKILL_DIR}/../start-here/scripts/brand_context.py --for content-atomizer`
+(`${CLAUDE_SKILL_DIR}` is this skill's folder; outside Claude Code, use the folder this `SKILL.md` lives in.)
 (If the script or python3 is unavailable, read the files named in `reads:` directly, section-anchored where specified. If none exist, proceed standalone and ask only for what the task strictly requires.)
 
 What each input does here:

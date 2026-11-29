@@ -5,7 +5,7 @@ when_to_use: pricing strategy, set pricing, SaaS pricing, pricing tiers, value m
 argument-hint: "[product URL, current pricing, or packaging question]"
 metadata:
   beatapi:
-    version: 1.0.0
+    version: 1.0.1
     layer: strategy
     reads: [product-information, brand-manifest, positioning#chosen-angle, audience, voc, competitors, learnings]
     writes: [assets]
@@ -27,6 +27,7 @@ Pricing is the exchange rate on every marketing dollar you spend: pick the wrong
 
 Only if `./brand/`, `./brands/` or `MARKETING.md` exists (nothing to load otherwise), run:
 `python3 ${CLAUDE_SKILL_DIR}/../start-here/scripts/brand_context.py --for pricing-strategy`
+(`${CLAUDE_SKILL_DIR}` is this skill's folder; outside Claude Code, use the folder this `SKILL.md` lives in.)
 (If unavailable, read `reads:` directly. Ask only for the product URL/description, current tiers and COGS/compute drivers if AI/API-backed, target ICP, and ACV/GTM motion.)
 
 ## Modes

@@ -33,7 +33,7 @@ SKILLS_DIR="$INSTALL_HOME/skills"
 SYSTEM_DIR="$INSTALL_HOME/_system"   # beside skills/, so <skill>/../../_system resolves
 SYSTEM_COPY_DIR="$SKILLS_DIR/_system" # models often rewrite that path as skills/_system
 SKIP_CREATIVE=false
-VERSION="1.0.0"
+VERSION="1.0.1"
 
 CREATIVE_SKILLS=("creative")
 
