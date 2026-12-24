@@ -10,7 +10,7 @@ Most marketing skill repos hand your agent generic copywriting prompts and let i
 
 Works in **Claude Code, Codex, Cursor, Gemini CLI**, and any Agent Skills host. **MIT licensed.**
 
-Get a key: [beatapi.io/dashboard/apikeys](https://beatapi.io/dashboard/apikeys?utm_source=github&utm_medium=skill&utm_campaign=beatcmo) · Docs: [docs.beatapi.io](https://docs.beatapi.io?utm_source=github&utm_medium=skill&utm_campaign=beatcmo)
+Get a key: [beatapi.io/dashboard/apikeys](https://beatapi.io/dashboard/apikeys?utm_source=github&utm_medium=skill&utm_campaign=beatcmo) · Docs: [docs.beatapi.io](https://beatapi.io/docs?utm_source=github&utm_medium=skill&utm_campaign=beatcmo)
 
 ---
 

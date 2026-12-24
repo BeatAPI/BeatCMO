@@ -1,6 +1,6 @@
 # Keyword Research Facts
 
-last-verified: 2026-11-26 · ttl-days: 90 · refresh: web-search "Reddit AI search citations {current year}" and "Reddit ChatGPT Search citations {current year}", and inspect BeatAPI's `data:seo.*` capabilities via POST https://api.beatapi.io/v1/capabilities/inspect (docs at https://docs.beatapi.io); update this file and its date.
+last-verified: 2026-11-26 · ttl-days: 90 · refresh: web-search "Reddit AI search citations {current year}" and "Reddit ChatGPT Search citations {current year}", and inspect BeatAPI's `data:seo.*` capabilities via POST https://api.beatapi.io/v1/capabilities/inspect (docs at https://beatapi.io/docs); update this file and its date.
 changes: 2026-09-02. Reddit's citation share is now stated per engine; its ChatGPT Search share collapsed in the week of Aug 14 2026. 2026-11-16: added the search data API quirks below, observed in live runs Jul to Oct 2026 (re-check them against the provider's docs when this file is refreshed).
 
 ## AI-surface citation signal

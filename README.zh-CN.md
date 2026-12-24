@@ -10,7 +10,7 @@
 
 支持 **Claude Code、Codex、Cursor、Gemini CLI** 等主流 Agent Skills 宿主，采用 **MIT 开源协议**。
 
-获取 API Key：[beatapi.io/dashboard/apikeys](https://beatapi.io/dashboard/apikeys?utm_source=github&utm_medium=skill&utm_campaign=beatcmo) · 文档：[docs.beatapi.io](https://docs.beatapi.io?utm_source=github&utm_medium=skill&utm_campaign=beatcmo)
+获取 API Key：[beatapi.io/dashboard/apikeys](https://beatapi.io/dashboard/apikeys?utm_source=github&utm_medium=skill&utm_campaign=beatcmo) · 文档：[docs.beatapi.io](https://beatapi.io/docs?utm_source=github&utm_medium=skill&utm_campaign=beatcmo)
 
 ---
 

@@ -1,7 +1,7 @@
 # API Workflow: BeatAPI Creative Engine
 
 ```
-last-verified: 2026-11-26 · ttl-days: 180 · refresh: check https://docs.beatapi.io/capabilities and POST https://api.beatapi.io/v1/capabilities/inspect for contract changes
+last-verified: 2026-11-26 · ttl-days: 180 · refresh: check https://beatapi.io/docs/capabilities and POST https://api.beatapi.io/v1/capabilities/inspect for contract changes
 changes: 2026-11-26: verified BeatAPI unified Capability API (POST /v1/capabilities/run) and BeatAPI MCP (capabilities_run) with idempotency keys, sync vs async rules, and poll_after_seconds
 ```
 
