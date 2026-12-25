@@ -10,7 +10,7 @@
 
 支持 **Claude Code、Codex、Cursor、Gemini CLI** 等主流 Agent Skills 宿主，采用 **MIT 开源协议**。
 
-获取 API Key：[beatapi.io/dashboard/apikeys](https://beatapi.io/dashboard/apikeys?utm_source=github&utm_medium=skill&utm_campaign=beatcmo) · 文档：[beatapi.io/docs](https://beatapi.io/docs?utm_source=github&utm_medium=skill&utm_campaign=beatcmo)
+获取 API Key：[beatapi.io/dashboard/apikeys](https://beatapi.io/dashboard/apikeys?utm_source=github&utm_medium=referral&utm_campaign=beatcmo) · 文档：[beatapi.io/docs](https://beatapi.io/docs?utm_source=github&utm_medium=referral&utm_campaign=beatcmo)
 
 ---
 
@@ -77,7 +77,7 @@ claude mcp add --transport http beatapi https://beatapi.io/mcp \
 
 ## 开源协议与致谢
 
-MIT License（详见 [LICENSE](LICENSE)、[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) 与 [贡献指南](CONTRIBUTING.md)）。由 [BeatAPI](https://beatapi.io?utm_source=github&utm_medium=skill&utm_campaign=beatcmo) 构建，吸收并重构自以下 MIT 开源项目：
+MIT License（详见 [LICENSE](LICENSE)、[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) 与 [贡献指南](CONTRIBUTING.md)）。由 [BeatAPI](https://beatapi.io?utm_source=github&utm_medium=referral&utm_campaign=beatcmo) 构建，吸收并重构自以下 MIT 开源项目：
 - [boringmarketer/boring-marketing-skills](https://github.com/boringmarketer/boring-marketing-skills)
 - [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills)
 - [Jakeschincariol/founder-skill](https://github.com/Jakeschincariol/founder-skill)

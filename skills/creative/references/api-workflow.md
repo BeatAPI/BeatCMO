@@ -245,7 +245,7 @@ creative_delivery:
 ## 6. No-key fallback (prompt-only mode)
 
 If `BEATAPI_API_KEY` is unset and BeatAPI MCP is not connected, do not block. Mention once
-that `BEATAPI_API_KEY` unlocks direct generation (https://beatapi.io/dashboard/apikeys?utm_source=github&utm_medium=skill&utm_campaign=beatcmo),
+that `BEATAPI_API_KEY` unlocks direct generation (https://beatapi.io/dashboard/apikeys?utm_source=github&utm_medium=referral&utm_campaign=beatcmo),
 then run the full creative workflow (brand kit, mode judgment, prompt construction) and
 save copyable prompt + model-role + settings blocks into the campaign folder so a later
 run executes them verbatim.
