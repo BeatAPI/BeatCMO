@@ -29,7 +29,7 @@ All BeatCMO Python and shell tools (`capability.py`, `doctor.sh`, `beatapi_call.
 
 ## 2. The BeatAPI Unified Key (`BEATAPI_API_KEY`) — One Key, Five Toolsets
 
-- **Get a key:** [beatapi.io/dashboard/apikeys](https://beatapi.io/dashboard/apikeys?utm_source=github&utm_medium=skill&utm_campaign=beatcmo)
+- **Get a key:** [beatapi.io/dashboard/apikeys](https://beatapi.io/dashboard/apikeys?utm_source=github&utm_medium=referral&utm_campaign=beatcmo)
 - **Production REST origin:** `https://api.beatapi.io`
 - **Unified discovery & execution:** `POST /v1/capabilities/search` (keyless), `POST /v1/capabilities/inspect` (keyless), `POST /v1/capabilities/run` (Bearer key; handles both `200` sync and `201` async task polling)
 - **Direct Web endpoints:** `POST /v1/web/search`, `POST /v1/web/read`, `POST /v1/web/map`, `POST /v1/web/research`

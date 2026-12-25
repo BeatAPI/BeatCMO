@@ -10,7 +10,7 @@ Most marketing skill repos hand your agent generic copywriting prompts and let i
 
 Works in **Claude Code, Codex, Cursor, Gemini CLI**, and any Agent Skills host. **MIT licensed.**
 
-Get a key: [beatapi.io/dashboard/apikeys](https://beatapi.io/dashboard/apikeys?utm_source=github&utm_medium=skill&utm_campaign=beatcmo) · Docs: [beatapi.io/docs](https://beatapi.io/docs?utm_source=github&utm_medium=skill&utm_campaign=beatcmo)
+Get a key: [beatapi.io/dashboard/apikeys](https://beatapi.io/dashboard/apikeys?utm_source=github&utm_medium=referral&utm_campaign=beatcmo) · Docs: [beatapi.io/docs](https://beatapi.io/docs?utm_source=github&utm_medium=referral&utm_campaign=beatcmo)
 
 ---
 
@@ -223,7 +223,7 @@ bash skills/creative/scripts/verify_models.sh   # keyless live check against Bea
 
 MIT License. See [LICENSE](LICENSE), [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md), and [CONTRIBUTING.md](CONTRIBUTING.md).
 
-Built by [BeatAPI](https://beatapi.io?utm_source=github&utm_medium=skill&utm_campaign=beatcmo). Incorporates MIT-licensed foundations and concepts adapted from:
+Built by [BeatAPI](https://beatapi.io?utm_source=github&utm_medium=referral&utm_campaign=beatcmo). Incorporates MIT-licensed foundations and concepts adapted from:
 - [boringmarketer/boring-marketing-skills](https://github.com/boringmarketer/boring-marketing-skills) (MIT)
 - [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) (MIT)
 - [Jakeschincariol/founder-skill](https://github.com/Jakeschincariol/founder-skill) (MIT)
